@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="UTF-8">
+<title>symulacja ruchu planet</title>
+<style>
+#plotno
+{
+	 width: 80%;
+	 background-color: black;
+	 float: left;
+}
+#x2
+{
+	text-align: center;
+	float:left;
+	width: 20%;
+	 height: 10px;
+	background-image: radial-gradient(#EE4466, #CC2244, #BB00AA);
+}
+
+input
+{
+	width: 53px;
+	margin: 20px;
+}
+</style>
+</head>
+<body >
+<canvas id="plotno" >ala</canvas>
+<div id="x2">r =<input  type="number" min=1 max=100 value=7 id="promien"/></div>
+<script>
+var t=0;
+var x=Math.sin(t);
+var y=Math.cos(t);
+var r=document.getElementById("promien").value;
+var animacja=document.getElementById("plotno");
+var rysowanie=animacja.getContext("2d");
+
+function dopasuj()
+{
+	var menu=document.getElementById("x2");
+	var tekst =  animacja.offsetHeight +"px";
+	menu.style.height = tekst;
+}
+
+
+function kresl()
+{
+	rysowanie.clearRect(0, 0, animacja.width, animacja.height);
+	r=document.getElementById("promien").value;
+	t=t+Math.PI/100;
+	x=r*Math.sin(t)+animacja.width/2;
+	y=r*Math.cos(t)+animacja.height/2;
+	
+	rysowanie.beginPath();
+	rysowanie.arc(x, y, 2, 0, Math.PI*2);
+	rysowanie.fillStyle="cyan";
+	rysowanie.fill();
+	rysowanie.strokeStyle="cyan";
+	rysowanie.stroke();
+	rysowanie.closePath();
+	
+	rysowanie.beginPath();
+	rysowanie.arc(animacja.width/2, animacja.height/2, 4, 0, Math.PI*2);
+	rysowanie.fillStyle="green";
+	rysowanie.fill();
+	rysowanie.strokeStyle="green";
+	rysowanie.stroke();
+	
+	rysowanie.closePath();
+	
+}
+
+setInterval(kresl,17);
+
+window.addEventListener("load", dopasuj);
+window.addEventListener("resize", dopasuj);
+</script>
+</body>
+</html>
